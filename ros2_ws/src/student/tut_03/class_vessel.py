@@ -103,6 +103,29 @@ class Vessel:
 
         pass
         #====================================================================================
+        
+        """Convert non-dimensional coefficients to dimensional form"""
+        # Surge coefficients
+        self.X_u *= 0.5 * rho * L**2 * U
+        self.X_ud *= 0.5 * rho * L**3
+        
+        # Sway coefficients 
+        self.Y_v *= 0.5 * rho * L**2 * U
+        self.Y_vd *= 0.5 * rho * L**3
+        self.Y_r *= 0.5 * rho * L**3 * U
+        self.Y_rd *= 0.5 * rho * L**4
+
+        # Yaw coefficients
+        self.N_v *= 0.5 * rho * L**3 * U
+        self.N_vd *= 0.5 * rho * L**4
+        self.N_r *= 0.5 * rho * L**4 * U
+        self.N_rd *= 0.5 * rho * L**5
+
+        # Rudder coefficients
+        self.Y_delta *= 0.5 * rho * L**2 * U**2
+        self.N_delta *= 0.5 * rho * L**3 * U**2
+
+        #====================================================================================
     
     def _generate_mass_matrix(self):
         #=======================================================================================
