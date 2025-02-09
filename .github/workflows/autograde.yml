@@ -1,0 +1,42 @@
+name: Autograde
+
+on: [push]
+
+jobs:
+  auto-grade-tutorial:
+    runs-on: ubuntu-latest
+    container:
+      image: abhilashiit/oe5005:1.0
+      options: --user root
+
+    steps:
+    - name: Checkout reference repository
+      uses: actions/checkout@v3
+      with:
+        repository: mavlab-courses/oe5005-test-tutorial
+        token: ${{ secrets.PAT_TOKEN }}
+        path: ref_repo
+        ref: 'main'
+
+    - name: Checkout student repository
+      uses: actions/checkout@v3
+      with:
+        path: student_repo
+        token: ${{ secrets.PAT_TOKEN }}
+        ref: 'main'
+
+    - name: Run tests
+      run: |
+        rm -rf ref_repo/ros2_ws/src/student/*
+        cp -rf student_repo/ros2_ws/src/student/* ref_repo/ros2_ws/src/student/
+        mkdir -p /workspaces/mavlab
+        cp -rf ref_repo/* /workspaces/mavlab/
+        
+        # Set permissions for mavlab
+        chown -R mavlab:mavlab /workspaces/mavlab
+        
+        # Run pytest as mavlab user
+        cd /workspaces/mavlab
+
+        # Run pytest as mavlab user
+        runuser -l mavlab -c "cd /workspaces/mavlab && PYTHONPATH=/workspaces/mavlab python3 -m pytest --tb=short ros2_ws/src/tests/test_tut_03.py"
