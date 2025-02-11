@@ -134,6 +134,18 @@ class Vessel:
         self.mass_matrix = np.zeros((6,6))
 
         # Write your code here
+        m = self.mass
+        x_G, y_G, z_G = self.cog  
+        I_xx, I_yy, I_zz = self.gyration ** 2 * m  
+
+    
+        self.mass_matrix = np.array([[m, 0, 0, 0, m * z_G, -m * y_G],
+        [0, m, 0, -m * z_G, 0, m * x_G],
+        [0, 0, m, m * y_G, -m * x_G, 0],
+        [0, -m * z_G, m * y_G, I_xx, 0, 0],
+        [m * z_G, 0, -m * x_G, 0, I_yy, 0],
+        [-m * y_G, m * x_G, 0, 0, 0, I_zz]])
+        
 
         pass
         #=======================================================================================
@@ -190,6 +202,15 @@ class Vessel:
         #========================================================================
 
         # Write your code here
+
+        state_dot[0:6] = np.linalg.inv(M) @ F
+
+        J1 = eul_to_rotm(angles)
+        state_dot[6:9] = J1 @ vel[:3]
+
+        J2 = eul_rate_matrix(angles)
+        state_dot[9:12] = J2 @ vel[3:6]
+
 
 
         #========================================================================

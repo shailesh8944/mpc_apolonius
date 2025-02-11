@@ -28,6 +28,7 @@ def fixed_rudder(t, state, rudder_angle=5.0):
     #===========================================================================
     # Write your code here
 
+    delta_c = np.radians(rudder_angle)
     pass
 
     #===========================================================================
@@ -54,6 +55,12 @@ def switching_rudder(t, state):
     # TODO: Implement the switching rudder control
     #===========================================================================
     # Write your code here
+    rudder_angle = 5.0
+    if (t//10) % 2 == 0:
+        delta_c = np.radians(rudder_angle)
+    
+    else:
+        delta_c = -np.radians(rudder_angle)
 
     pass
 

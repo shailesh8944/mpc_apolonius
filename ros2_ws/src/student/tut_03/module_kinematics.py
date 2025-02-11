@@ -46,7 +46,9 @@ def Smat(vec):
     # TODO: Implement the skew-symmetric matrix
     #===========================================================================
     # Write your code here
-    
+    S = np.array([[0, -vec[2], vec[1]],
+    [vec[2], 0, -vec[0]],
+    [-vec[1], vec[0], 0]])
     pass
     #===========================================================================               
     return S
@@ -71,6 +73,9 @@ def eul_to_rotm(angles):
     # TODO: Implement the rotation matrix
     #===========================================================================
     # Write your code here
+    R = np.array([[np.cos(psi)*np.cos(theta), -np.sin(psi)*np.cos(phi) + np.cos(psi)*np.sin(theta)*np.sin(phi), np.sin(psi)*np.sin(phi) + np.cos(psi)*np.cos(phi)*np.sin(theta)],
+    [np.sin(psi)*np.cos(theta), np.cos(psi)*np.cos(phi) + np.sin(phi)*np.sin(theta)*np.sin(psi), -np.cos(psi)*np.sin(phi) + np.sin(theta)*np.sin(psi)*np.cos(phi)],
+    [-np.sin(theta), np.cos(theta)*np.sin(phi), np.cos(theta)*np.cos(phi)]])
 
     pass # return R
     #===========================================================================
@@ -104,6 +109,13 @@ def rotm_to_eul(rotm, order='ZYX', deg=False):
         #===========================================================================
 
         # Write your code here
+        theta = -np.arcsin(rotm[2, 0])
+        phi = np.arctan2(rotm[2, 1], rotm[2, 2])
+        psi = np.arctan2(rotm[1, 0], rotm[0, 0])
+
+        eul = np.array([[phi, theta, psi]])
+
+
 
         pass
         #===========================================================================
@@ -133,6 +145,9 @@ def eul_rate_matrix(angles, order='ZYX'):
     # TODO: Implement the Euler rate matrix J2
     #===========================================================================
     # Write your code here
+    J2 = np.array([[1, np.sin(phi)*np.sin(theta)/np.cos(theta), np.cos(phi)*np.sin(theta)/np.cos(theta)],
+    [0, np.cos(phi), -np.sin(phi)],
+    [0, np.sin(phi)/np.cos(theta), np.cos(phi)/np.cos(theta)]])
 
     pass
     #===========================================================================
@@ -163,6 +178,8 @@ def eul_rate(eul, w_nb_b, order='ZYX'):
         #===========================================================================
 
         # Write your code here
+        J2 = eul_rate_matrix(eul)
+        deul = J2 @ w_nb_b
 
         pass
         #===========================================================================
@@ -203,6 +220,11 @@ def eul_to_quat(eul, order='ZYX', deg=False):
         #===========================================================================
 
         # Write your code here
+        qw = np.cos(phi/2) * np.cos(theta/2) * np.cos(psi/2) + np.sin(phi/2) * np.sin(theta/2) * np.sin(psi/2)
+        qx = np.sin(phi/2) * np.cos(theta/2) * np.cos(psi/2) - np.cos(phi/2) * np.sin(theta/2) * np.sin(psi/2)
+        qy = np.cos(phi/2) * np.sin(theta/2) * np.cos(psi/2) + np.sin(phi/2) * np.cos(theta/2) * np.sin(psi/2)
+        qz = np.cos(phi/2) * np.cos(theta/2) * np.sin(psi/2) - np.sin(phi/2) * np.sin(theta/2) * np.cos(psi/2)
+        quat = np.array([[qw,qx,qy,qz]])
 
         pass
         #===========================================================================
@@ -241,6 +263,12 @@ def quat_to_eul(quat, order='ZYX', deg=False):
         #===========================================================================
 
         # Write your code here
+        phi = np.arctan2(2 * (qw * qx + qy * qz), 1 - 2 * (qx**2 + qy**2))
+        theta = -np.arcsin(2 * (qz * qx - qw * qy))
+        psi = np.arctan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy**2 + qz**2))
+    
+        eul = np.array([[phi, theta, psi]])
+
 
         pass
         #===========================================================================
@@ -264,6 +292,16 @@ def quat_to_rotm(quat):
     #===========================================================================
 
     # Write your code here
+    qw = quat[0]
+    qx = quat[1]
+    qy = quat[2]
+    qz = quat[3]
+
+    rotm = np.array([[1 - 2 * (qy**2 + qz**2), 2 * (qx * qy - qw * qz), 2 * (qx * qz + qw * qy)],
+    [2 * (qx * qy + qw * qz), 1 - 2 * (qx**2 + qz**2), 2 * (qy * qz - qw * qx)],
+    [2 * (qx * qz - qw * qy), 2 * (qy * qz + qw * qx), 1 - 2 * (qx**2 + qy**2)]])
+
+
 
     pass
     #===========================================================================
@@ -292,6 +330,11 @@ def quat_multiply(q1, q2):
     #===========================================================================
 
     # Write your code here
+    w_prod = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2
+    x_prod = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
+    y_prod = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
+    z_prod = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
+    q_prod = np.array([[w_prod,x_prod,y_prod,z_prod]])
 
     pass
     #===========================================================================
@@ -316,6 +359,7 @@ def quat_conjugate(quat):
     #===========================================================================
 
     # Write your code here
+    q_conj = np.array([[quat[0], -quat[1], -quat[2], -quat[3]]])
 
     pass
     #===========================================================================
@@ -336,9 +380,12 @@ def rotate_vec_by_quat(vec_a, q_a_b):
     vec_b = np.zeros(3, dtype=float)
     #===========================================================================
     # TODO: Implement the code to rotate a vector by a quaternion
-    #===========================================================================
+    #================== =========================================================
 
     # Write your code here
+    q_vec = np.array([0, *vec_a])
+    rot_vec_b = quat_multiply(quat_multiply(q_a_b,q_vec),quat_conjugate(q_a_b))
+    vec_b = rot_vec_b[1:]
 
     pass
     #===========================================================================
@@ -362,6 +409,14 @@ def quat_rate_matrix(quat):
     #===========================================================================
 
     # Write your code here
+    q0 = quat[0]
+    q1 = quat[1]
+    q2 = quat[2]
+    q3 = quat[3]
+    Tmat = 0.5 * np.array([[-q1, -q2, -q3],
+    [ q0, -q3,  q2],
+    [ q3,  q0, -q1],
+    [-q2,  q1,  q0] ])
 
     pass
     #===========================================================================
@@ -386,6 +441,8 @@ def quat_rate(quat, w_nb_b):
     #===========================================================================
 
     # Write your code here
+    Tmat = quat_rate_matrix(quat)
+    dquat = Tmat @ w_nb_b
 
     pass
     #===========================================================================
@@ -411,6 +468,10 @@ def ssa(ang, deg=False):
     #===========================================================================
 
     # Write your code here
+    if deg:
+         ang = ((ang + 180) % 360) - 180
+    else:
+         ang = ((ang + np.pi) % (2 * np.pi)) - np.pi
 
     pass
     #===========================================================================
@@ -443,6 +504,18 @@ def ned_to_llh(ned, llh0):
     #===========================================================================
 
     # Write your code here
+    re = 6378137.0 # Equatorial Radius
+    e2 = 0.0818**2 # Eccentricity squared
+    Rn = re/np.sqrt(1 - e2*(np.sin(mu0)**2))
+    Rm = Rn * (1 - e2)/np.sqrt(1 - e2*(np.sin(mu0)**2))
+    del_l = yn * np.arctan2(1, Rm*np.cos(mu0))
+    del_mu = xn * np.atan2(1,Rn)
+
+    l = ssa(l0 + del_l)
+    mu = ssa(mu0 + del_mu)
+    h = h0 - zn
+
+    llh = np.array([[mu, l, h]])
 
     pass
     #===========================================================================
@@ -467,6 +540,24 @@ def llh_to_ned(llh, llh0):
     #===========================================================================
 
     # Write your code here
+    mu0 = np.radians(llh0[0])
+    l0 = np.radians(llh0[1])
+    h0 = llh0[2]
+    
+    mu = np.radians(llh[0])
+    l = np.radians(llh[1])
+    h = llh[2]
+    
+    re = 6378137.0 # Equatorial Radius
+    e2 = 0.0818**2 # Eccentricity squared
+    Rn = re/np.sqrt(1 - e2*(np.sin(mu0)**2))
+    Rm = Rn * (1 - e2)/np.sqrt(1 - e2*(np.sin(mu0)**2))
+
+    xn = (mu - mu0) / np.arctan2(1/Rn)
+    yn = (l - l0) / np.arctan2(1, Rm*np.cos(mu0))
+    zn = h0 - h
+
+    ned = np.array([[xn, yn, zn]])
 
     pass
     #===========================================================================
@@ -495,6 +586,10 @@ def rotm_ned_to_ecef(llh):
 
     # Write your code here
 
+    rotm = np.array([[-np.cos(l)*np.sin(mu), -np.sin(l) , -np.cos(l)*np.cos(mu)],
+    [-np.sin(l)*np.sin(mu), np.cos(l), -np.sin(l)*np.cos(mu)],
+    [np.cos(mu), 0, -np.sin(mu)]])
+
     pass
     #===========================================================================
 
@@ -518,6 +613,30 @@ def ecef_to_llh(ecef):
     #===========================================================================
 
     # Write your code here
+    re = 6378137.0 # Equatorial Radius
+    rp = 6356752.314245 # Polar Radius
+    e2 = 0.0818**2 # Eccentricity squared
+
+    xe = ecef[0]
+    ye = ecef[1]
+    ze = ecef[2]
+
+    l = np.arctan2(ye, xe)
+    p = np.sqrt(xe**2 + ye**2)
+    mu = np.arctan2(ze, p*(1 - e2))
+    mu0 = 0
+
+    while abs(mu - mu0) > 1e-6:
+        mu0 = mu
+        N = re**2 / np.sqrt((re*np.cos(mu0))**2 + (rp*np.sin(mu0))**2)
+        h = (p/np.cos(mu0)) - N
+        mu = np.arctan2(ze, p*(1 - e2*(N/(N+h))))
+
+    llh = np.array([[mu, l, h]])
+
+
+
+
 
     pass
     #===========================================================================
@@ -541,6 +660,22 @@ def llh_to_ecef(llh):
     #===========================================================================
 
     # Write your code here
+    mu = np.radians(llh[0])
+    l = np.radians(llh[1])
+    h = llh[2]
+
+    re = 6378137.0 # Equatorial Radius
+    rp = 6356752.314245 # Polar Radius
+    e2 = 0.0818**2 # Eccentricity squared
+
+    
+    N = re**2 / np.sqrt((re*np.cos(mu))**2 + (rp*np.sin(mu))**2)
+    
+    x = (N + h) * np.cos(mu) * np.cos(l)
+    y = (N + h) * np.cos(mu) * np.sin(l)
+    z = ((1 - e2) * N + h) * np.sin(mu)
+
+    ecef = np.array([[x, y, z]])
 
     pass
     #===========================================================================
