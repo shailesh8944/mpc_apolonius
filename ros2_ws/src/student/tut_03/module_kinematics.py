@@ -41,14 +41,14 @@ def Smat(vec):
     Returns:
         array: Skew-symmetric matrix
     """
-    S = np.zeros((3,3));
+    S = np.zeros((3,3))
     #===========================================================================
     # TODO: Implement the skew-symmetric matrix
     #===========================================================================
     # Write your code here
     S = np.array([[0, -vec[2], vec[1]],
-    [vec[2], 0, -vec[0]],
-    [-vec[1], vec[0], 0]])
+                  [vec[2], 0, -vec[0]],
+                  [-vec[1], vec[0], 0]])
      
     #===========================================================================               
     return S
@@ -74,8 +74,8 @@ def eul_to_rotm(angles):
     #===========================================================================
     # Write your code here
     R = np.array([[np.cos(psi)*np.cos(theta), -np.sin(psi)*np.cos(phi) + np.cos(psi)*np.sin(theta)*np.sin(phi), np.sin(psi)*np.sin(phi) + np.cos(psi)*np.cos(phi)*np.sin(theta)],
-    [np.sin(psi)*np.cos(theta), np.cos(psi)*np.cos(phi) + np.sin(phi)*np.sin(theta)*np.sin(psi), -np.cos(psi)*np.sin(phi) + np.sin(theta)*np.sin(psi)*np.cos(phi)],
-    [-np.sin(theta), np.cos(theta)*np.sin(phi), np.cos(theta)*np.cos(phi)]])
+                  [np.sin(psi)*np.cos(theta), np.cos(psi)*np.cos(phi) + np.sin(phi)*np.sin(theta)*np.sin(psi), -np.cos(psi)*np.sin(phi) + np.sin(theta)*np.sin(psi)*np.cos(phi)],
+                  [-np.sin(theta), np.cos(theta)*np.sin(phi), np.cos(theta)*np.cos(phi)]])
 
       # return R
     #===========================================================================
@@ -146,8 +146,8 @@ def eul_rate_matrix(angles, order='ZYX'):
     #===========================================================================
     # Write your code here
     J2 = np.array([[1, np.sin(phi)*np.sin(theta)/np.cos(theta), np.cos(phi)*np.sin(theta)/np.cos(theta)],
-    [0, np.cos(phi), -np.sin(phi)],
-    [0, np.sin(phi)/np.cos(theta), np.cos(phi)/np.cos(theta)]])
+                   [0, np.cos(phi), -np.sin(phi)],
+                   [0, np.sin(phi)/np.cos(theta), np.cos(phi)/np.cos(theta)]])
 
      
     #===========================================================================
@@ -298,8 +298,8 @@ def quat_to_rotm(quat):
     qz = quat[3]
 
     rotm = np.array([[1 - 2 * (qy**2 + qz**2), 2 * (qx * qy - qw * qz), 2 * (qx * qz + qw * qy)],
-    [2 * (qx * qy + qw * qz), 1 - 2 * (qx**2 + qz**2), 2 * (qy * qz - qw * qx)],
-    [2 * (qx * qz - qw * qy), 2 * (qy * qz + qw * qx), 1 - 2 * (qx**2 + qy**2)]])
+                     [2 * (qx * qy + qw * qz), 1 - 2 * (qx**2 + qz**2), 2 * (qy * qz - qw * qx)],
+                     [2 * (qx * qz - qw * qy), 2 * (qy * qz + qw * qx), 1 - 2 * (qx**2 + qy**2)]])
 
 
 
@@ -414,9 +414,9 @@ def quat_rate_matrix(quat):
     q2 = quat[2]
     q3 = quat[3]
     Tmat = 0.5 * np.array([[-q1, -q2, -q3],
-    [ q0, -q3,  q2],
-    [ q3,  q0, -q1],
-    [-q2,  q1,  q0] ])
+                           [ q0, -q3,  q2],
+                           [ q3,  q0, -q1],
+                           [-q2,  q1,  q0] ])
 
      
     #===========================================================================
@@ -586,8 +586,8 @@ def rotm_ned_to_ecef(llh):
     # Write your code here
 
     rotm = np.array([[-np.cos(l)*np.sin(mu), -np.sin(l) , -np.cos(l)*np.cos(mu)],
-    [-np.sin(l)*np.sin(mu), np.cos(l), -np.sin(l)*np.cos(mu)],
-    [np.cos(mu), 0, -np.sin(mu)]])
+                     [-np.sin(l)*np.sin(mu), np.cos(l), -np.sin(l)*np.cos(mu)],
+                     [np.cos(mu), 0, -np.sin(mu)]])
 
    
     #===========================================================================

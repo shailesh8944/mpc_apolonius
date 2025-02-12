@@ -140,11 +140,11 @@ class Vessel:
 
     
         self.mass_matrix = np.array([[m, 0, 0, 0, m * z_G, -m * y_G],
-        [0, m, 0, -m * z_G, 0, m * x_G],
-        [0, 0, m, m * y_G, -m * x_G, 0],
-        [0, -m * z_G, m * y_G, I_xx, 0, 0],
-        [m * z_G, 0, -m * x_G, 0, I_yy, 0],
-        [-m * y_G, m * x_G, 0, 0, 0, I_zz]])
+                                     [0, m, 0, -m * z_G, 0, m * x_G],
+                                     [0, 0, m, m * y_G, -m * x_G, 0],
+                                     [0, -m * z_G, m * y_G, I_xx, 0, 0],
+                                     [m * z_G, 0, -m * x_G, 0, I_yy, 0],
+                                     [-m * y_G, m * x_G, 0, 0, 0, I_zz]])
         
 
         
