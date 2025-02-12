@@ -558,7 +558,7 @@ def llh_to_ned(llh, llh0):
     yn = (l - l0) / np.arctan2(1, Rm*np.cos(mu0))
     zn = h0 - h
 
-    ned = np.array([xn, yn, zn])
+    ned = np.array([xn, yn, zn], dtype=np.float64)
 
      
     #===========================================================================
@@ -633,7 +633,7 @@ def ecef_to_llh(ecef):
         h = (p/np.cos(mu0)) - N
         mu = np.arctan2(ze, p*(1 - e2*(N/(N+h))))
 
-    llh = np.array([np.rad2deg(mu), np.rad2deg(l), h])
+    llh = np.array([np.rad2deg(mu), np.rad2deg(l), h], dtype=np.float64)
 
 
 

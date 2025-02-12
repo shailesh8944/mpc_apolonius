@@ -135,18 +135,16 @@ class Vessel:
 
         # Write your code here
         m = self.mass
-        x_G, y_G, z_G = self.cog  
-        I_xx, I_yy, I_zz = self.gyration ** 2 * m  
+        M_rb = m * np.eye(3)
+        r_skew = Smat(self.cog)
+        gyr = np.array(self.gyration)
+        I_c = m*np.diag(gyr**2)
 
-    
-        self.mass_matrix = np.array([[m, 0, 0, 0, m * z_G, -m * y_G],
-                                     [0, m, 0, -m * z_G, 0, m * x_G],
-                                     [0, 0, m, m * y_G, -m * x_G, 0],
-                                     [0, -m * z_G, m * y_G, I_xx, 0, 0],
-                                     [m * z_G, 0, -m * x_G, 0, I_yy, 0],
-                                     [-m * y_G, m * x_G, 0, 0, 0, I_zz]])
-        
+        I_rb = I_c - m*(r_skew @ r_skew)
 
+        upper_block = np.hstack((M_rb, -m * r_skew))
+        lower_block = np.hstack((m * r_skew, I_rb))
+        self.mass_matrix = np.vstack((upper_block, lower_block))
         
         #=======================================================================================
 
