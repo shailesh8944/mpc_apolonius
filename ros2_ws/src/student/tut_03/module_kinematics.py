@@ -49,7 +49,7 @@ def Smat(vec):
     S = np.array([[0, -vec[2], vec[1]],
     [vec[2], 0, -vec[0]],
     [-vec[1], vec[0], 0]])
-    pass
+     
     #===========================================================================               
     return S
 
@@ -77,7 +77,7 @@ def eul_to_rotm(angles):
     [np.sin(psi)*np.cos(theta), np.cos(psi)*np.cos(phi) + np.sin(phi)*np.sin(theta)*np.sin(psi), -np.cos(psi)*np.sin(phi) + np.sin(theta)*np.sin(psi)*np.cos(phi)],
     [-np.sin(theta), np.cos(theta)*np.sin(phi), np.cos(theta)*np.cos(phi)]])
 
-    pass # return R
+      # return R
     #===========================================================================
     
     return R
@@ -117,7 +117,7 @@ def rotm_to_eul(rotm, order='ZYX', deg=False):
 
 
 
-        pass
+         
         #===========================================================================
 
         if deg:
@@ -149,7 +149,7 @@ def eul_rate_matrix(angles, order='ZYX'):
     [0, np.cos(phi), -np.sin(phi)],
     [0, np.sin(phi)/np.cos(theta), np.cos(phi)/np.cos(theta)]])
 
-    pass
+     
     #===========================================================================
     
     return J2
@@ -181,7 +181,7 @@ def eul_rate(eul, w_nb_b, order='ZYX'):
         J2 = eul_rate_matrix(eul)
         deul = J2 @ w_nb_b
 
-        pass
+         
         #===========================================================================
 
     return deul
@@ -226,7 +226,7 @@ def eul_to_quat(eul, order='ZYX', deg=False):
         qz = np.cos(phi/2) * np.cos(theta/2) * np.sin(psi/2) - np.sin(phi/2) * np.sin(theta/2) * np.cos(psi/2)
         quat = np.array([[qw,qx,qy,qz]])
 
-        pass
+         
         #===========================================================================
 
         quat = quat / np.linalg.norm(quat)
@@ -270,7 +270,7 @@ def quat_to_eul(quat, order='ZYX', deg=False):
         eul = np.array([[phi, theta, psi]])
 
 
-        pass
+         
         #===========================================================================
 
     return eul
@@ -303,7 +303,7 @@ def quat_to_rotm(quat):
 
 
 
-    pass
+     
     #===========================================================================
 
     return rotm
@@ -336,7 +336,7 @@ def quat_multiply(q1, q2):
     z_prod = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
     q_prod = np.array([[w_prod,x_prod,y_prod,z_prod]])
 
-    pass
+     
     #===========================================================================
 
     return q_prod
@@ -361,7 +361,7 @@ def quat_conjugate(quat):
     # Write your code here
     q_conj = np.array([[quat[0], -quat[1], -quat[2], -quat[3]]])
 
-    pass
+     
     #===========================================================================
 
     return q_conj
@@ -387,7 +387,7 @@ def rotate_vec_by_quat(vec_a, q_a_b):
     rot_vec_b = quat_multiply(quat_multiply(q_a_b,q_vec),quat_conjugate(q_a_b))
     vec_b = rot_vec_b[1:]
 
-    pass
+     
     #===========================================================================
 
     return vec_b
@@ -418,7 +418,7 @@ def quat_rate_matrix(quat):
     [ q3,  q0, -q1],
     [-q2,  q1,  q0] ])
 
-    pass
+     
     #===========================================================================
 
     return Tmat
@@ -444,7 +444,7 @@ def quat_rate(quat, w_nb_b):
     Tmat = quat_rate_matrix(quat)
     dquat = Tmat @ w_nb_b
 
-    pass
+     
     #===========================================================================
 
     return dquat
@@ -473,7 +473,7 @@ def ssa(ang, deg=False):
     else:
          ang = ((ang + np.pi) % (2 * np.pi)) - np.pi
 
-    pass
+     
     #===========================================================================
 
     return ang
@@ -517,7 +517,7 @@ def ned_to_llh(ned, llh0):
 
     llh = np.array([[mu, l, h]])
 
-    pass
+     
     #===========================================================================
 
     return llh
@@ -559,7 +559,7 @@ def llh_to_ned(llh, llh0):
 
     ned = np.array([[xn, yn, zn]])
 
-    pass
+     
     #===========================================================================
 
     return ned
@@ -590,7 +590,7 @@ def rotm_ned_to_ecef(llh):
     [-np.sin(l)*np.sin(mu), np.cos(l), -np.sin(l)*np.cos(mu)],
     [np.cos(mu), 0, -np.sin(mu)]])
 
-    pass
+   
     #===========================================================================
 
     return rotm
@@ -638,7 +638,7 @@ def ecef_to_llh(ecef):
 
 
 
-    pass
+    
     #===========================================================================
 
     return llh
@@ -677,7 +677,7 @@ def llh_to_ecef(llh):
 
     ecef = np.array([[x, y, z]])
 
-    pass
+    
     #===========================================================================
 
     return ecef

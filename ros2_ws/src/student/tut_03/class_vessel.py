@@ -147,7 +147,7 @@ class Vessel:
         [-m * y_G, m * x_G, 0, 0, 0, I_zz]])
         
 
-        pass
+        
         #=======================================================================================
 
     def vessel_ode(self, t, state):
@@ -306,8 +306,10 @@ class Vessel:
 
         # Store current state in history
         if not self.ros_flag:
+            #import ipdb; ipdb.set_trace()
             self.history[self.time_index, :] = self.current_state
             self.time_index += 1
+        
 
     def reset(self):
         """Reset the vessel to the initial state"""
