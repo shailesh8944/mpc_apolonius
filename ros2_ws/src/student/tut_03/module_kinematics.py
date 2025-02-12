@@ -113,7 +113,7 @@ def rotm_to_eul(rotm, order='ZYX', deg=False):
         phi = np.arctan2(rotm[2, 1], rotm[2, 2])
         psi = np.arctan2(rotm[1, 0], rotm[0, 0])
 
-        eul = np.array([[phi, theta, psi]])
+        eul = np.array([phi, theta, psi])
 
 
 
@@ -224,7 +224,7 @@ def eul_to_quat(eul, order='ZYX', deg=False):
         qx = np.sin(phi/2) * np.cos(theta/2) * np.cos(psi/2) - np.cos(phi/2) * np.sin(theta/2) * np.sin(psi/2)
         qy = np.cos(phi/2) * np.sin(theta/2) * np.cos(psi/2) + np.sin(phi/2) * np.cos(theta/2) * np.sin(psi/2)
         qz = np.cos(phi/2) * np.cos(theta/2) * np.sin(psi/2) - np.sin(phi/2) * np.sin(theta/2) * np.cos(psi/2)
-        quat = np.array([[qw,qx,qy,qz]])
+        quat = np.array([qw,qx,qy,qz])
 
          
         #===========================================================================
@@ -267,7 +267,7 @@ def quat_to_eul(quat, order='ZYX', deg=False):
         theta = -np.arcsin(2 * (qz * qx - qw * qy))
         psi = np.arctan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy**2 + qz**2))
     
-        eul = np.array([[phi, theta, psi]])
+        eul = np.array([phi, theta, psi])
 
 
          
@@ -334,7 +334,7 @@ def quat_multiply(q1, q2):
     x_prod = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
     y_prod = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
     z_prod = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
-    q_prod = np.array([[w_prod,x_prod,y_prod,z_prod]])
+    q_prod = np.array([w_prod,x_prod,y_prod,z_prod])
 
      
     #===========================================================================
@@ -359,7 +359,7 @@ def quat_conjugate(quat):
     #===========================================================================
 
     # Write your code here
-    q_conj = np.array([[quat[0], -quat[1], -quat[2], -quat[3]]])
+    q_conj = np.array([quat[0], -quat[1], -quat[2], -quat[3]])
 
      
     #===========================================================================
@@ -515,8 +515,7 @@ def ned_to_llh(ned, llh0):
     mu = ssa(mu0 + del_mu)
     h = h0 - zn
 
-    llh = np.array([[mu, l, h]])
-
+    llh = np.array([mu, l, h])
      
     #===========================================================================
 
@@ -557,7 +556,7 @@ def llh_to_ned(llh, llh0):
     yn = (l - l0) / np.arctan2(1, Rm*np.cos(mu0))
     zn = h0 - h
 
-    ned = np.array([[xn, yn, zn]])
+    ned = np.array([xn, yn, zn])
 
      
     #===========================================================================
@@ -632,7 +631,7 @@ def ecef_to_llh(ecef):
         h = (p/np.cos(mu0)) - N
         mu = np.arctan2(ze, p*(1 - e2*(N/(N+h))))
 
-    llh = np.array([[mu, l, h]])
+    llh = np.array([mu, l, h])
 
 
 
@@ -675,7 +674,7 @@ def llh_to_ecef(llh):
     y = (N + h) * np.cos(mu) * np.sin(l)
     z = ((1 - e2) * N + h) * np.sin(mu)
 
-    ecef = np.array([[x, y, z]])
+    ecef = np.array([x, y, z])
 
     
     #===========================================================================
