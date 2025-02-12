@@ -554,8 +554,8 @@ def llh_to_ned(llh, llh0):
     Rn = re/np.sqrt(1 - e2*(np.sin(mu0)**2))
     Rm = Rn * (1 - e2)/np.sqrt(1 - e2*(np.sin(mu0)**2))
 
-    xn = (mu - mu0) / np.arctan2(1,Rn)
-    yn = (l - l0) / np.arctan2(1, Rm*np.cos(mu0))
+    xn = (mu - mu0) / np.arctan2(1,Rm)
+    yn = (l - l0) / np.arctan2(1, Rn*np.cos(mu0))
     zn = h0 - h
 
     ned = np.array([xn, yn, zn], dtype=np.float64)
