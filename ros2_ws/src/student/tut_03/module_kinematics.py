@@ -513,8 +513,8 @@ def ned_to_llh(ned, llh0):
     del_l = yn * np.arctan2(1, Rm*np.cos(mu0))
     del_mu = xn * np.atan2(1,Rn)
 
-    l = ssa(l0 + del_l)
-    mu = ssa(mu0 + del_mu)
+    l = np.rad2deg(ssa(l0 + del_l))
+    mu = np.rad2deg(ssa(mu0 + del_mu))
     h = h0 - zn
 
     llh = np.array([mu, l, h])
@@ -550,15 +550,15 @@ def llh_to_ned(llh, llh0):
     h = llh[2]
     
     re = 6378137.0 # Equatorial Radius
-    e2 = 0.0818**2 # Eccentricity squared
+    e2 = 0.0066943800230119255 # Eccentricity squared
     Rn = re/np.sqrt(1 - e2*(np.sin(mu0)**2))
     Rm = Rn * (1 - e2)/np.sqrt(1 - e2*(np.sin(mu0)**2))
 
-    xn = (mu - mu0) / np.arctan2(1/Rn)
+    xn = (mu - mu0) / np.arctan2(1,Rn)
     yn = (l - l0) / np.arctan2(1, Rm*np.cos(mu0))
     zn = h0 - h
 
-    ned = np.array([xn, yn, zn])
+    ned = np.array([xn, yn, zn], dtype=np.float64)
 
      
     #===========================================================================
@@ -616,7 +616,7 @@ def ecef_to_llh(ecef):
     # Write your code here
     re = 6378137.0 # Equatorial Radius
     rp = 6356752.314245 # Polar Radius
-    e2 = 0.0818**2 # Eccentricity squared
+    e2 = 0.0066943800230119255 # Eccentricity squared
 
     xe = ecef[0]
     ye = ecef[1]
@@ -627,13 +627,13 @@ def ecef_to_llh(ecef):
     mu = np.arctan2(ze, p*(1 - e2))
     mu0 = 0
 
-    while abs(mu - mu0) > 1e-6:
+    while abs(mu - mu0) > 1e-9:
         mu0 = mu
         N = re**2 / np.sqrt((re*np.cos(mu0))**2 + (rp*np.sin(mu0))**2)
         h = (p/np.cos(mu0)) - N
         mu = np.arctan2(ze, p*(1 - e2*(N/(N+h))))
 
-    llh = np.array([mu, l, h])
+    llh = np.array([np.rad2deg(mu), np.rad2deg(l), h], dtype=np.float64)
 
 
 
@@ -674,7 +674,7 @@ def llh_to_ecef(llh):
     
     x = (N + h) * np.cos(mu) * np.cos(l)
     y = (N + h) * np.cos(mu) * np.sin(l)
-    z = ((1 - e2) * N + h) * np.sin(mu)
+    z = ((rp**2/re**2) * N + h) * np.sin(mu)
 
     ecef = np.array([x, y, z])
 
