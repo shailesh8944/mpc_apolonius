@@ -103,7 +103,7 @@ class Vessel:
 
         pass
         #====================================================================================
-        
+
         """Convert non-dimensional coefficients to dimensional form"""
         # Surge coefficients
         self.X_u *= 0.5 * rho * L**2 * U
