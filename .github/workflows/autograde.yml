@@ -23,7 +23,7 @@ jobs:
       with:
         path: student_repo
         token: ${{ secrets.PAT_TOKEN }}
-        ref: 'main'
+        ref: ${{ github.ref }}
 
     - name: Run tests
       run: |
@@ -38,5 +38,16 @@ jobs:
         # Run pytest as mavlab user
         cd /workspaces/mavlab
 
+        # Copy files from ref to student
+        cp -rf /workspaces/mavlab/ros2_ws/src/ref/tut_03/input.yml /workspaces/mavlab/ros2_ws/src/student/tut_03/input.yml
+        cp -rf /workspaces/mavlab/ros2_ws/src/ref/tut_03/hyd.yml /workspaces/mavlab/ros2_ws/src/student/tut_03/hyd.yml
+
         # Run pytest as mavlab user
-        runuser -l mavlab -c "cd /workspaces/mavlab && PYTHONPATH=/workspaces/mavlab python3 -m pytest --tb=short ros2_ws/src/tests/test_tut_03.py"
+        cd /workspaces/mavlab/ros2_ws/src/ref && touch COLCON_IGNORE
+        cd /workspaces/mavlab/ros2_ws && rm -rf build install log
+        runuser -l mavlab -c "cd /workspaces/mavlab/ros2_ws && \
+          source /opt/ros/humble/setup.bash && \
+          colcon build && \
+          source install/setup.bash && \
+          cd /workspaces/mavlab && \
+          python3 -m pytest --tb=short ros2_ws/src/tests/"
