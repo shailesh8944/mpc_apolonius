@@ -1,3 +1,3 @@
 def hello_world():    
     # TODO: return "Hello, World!"
-    pass
+    return "Hello, World!"
