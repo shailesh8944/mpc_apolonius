@@ -682,3 +682,18 @@ def llh_to_ecef(llh):
     #===========================================================================
 
     return ecef
+def clip(value, threshold):
+    """Clip a value to +/- threshold.
+    
+    Args:
+        value (float): Input value
+        threshold (float or None): Maximum absolute value. If None, return value unchanged
+    
+    Returns:
+        float: Clipped value
+    """
+    if threshold is None:
+        return value
+    if np.abs(value) > threshold:
+        return np.sign(value) * threshold
+    return value

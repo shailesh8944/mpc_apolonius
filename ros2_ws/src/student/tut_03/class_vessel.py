@@ -37,7 +37,7 @@ class Vessel:
 
         # ROS flag
         self.ros_flag = ros_flag
-
+        self.time_index = 0
         # Base vessel parameters
         self.g = vessel_params['g']
         self.rho = vessel_params['rho'] 
@@ -148,7 +148,7 @@ class Vessel:
         
         #=======================================================================================
 
-    def vessel_ode(self, t, state):
+    def vessel_ode(self, t, state,u_cmd=None):
         # Extract velocities [u, v, w, p, q, r]
         vel = state[0:6]
         u, v, w, p, q, r = vel
@@ -163,15 +163,16 @@ class Vessel:
 
         # Extract rudder angle
         delta = state[12]
-
+        if u_cmd is not None:
+            self.delta_c = float(u_cmd[0])
         # Commanded rudder angle
-        if not self.ros_flag:
-            if self.control_type == 'fixed_rudder':
-                self.delta_c = con.fixed_rudder(t, state)
-            elif self.control_type == 'switching_rudder':
-                self.delta_c = con.switching_rudder(t, state)
-            else:
-                raise ValueError(f"Invalid control type: {self.control_type}")
+        # if not self.ros_flag:
+        #     if self.control_type == 'fixed_rudder':
+        #         self.delta_c = con.fixed_rudder(t, state)
+        #     elif self.control_type == 'switching_rudder':
+        #         self.delta_c = con.switching_rudder(t, state)
+        #     else:
+        #         raise ValueError(f"Invalid control type: {self.control_type}")
         
         # Initialize state_dot
         state_dot = np.zeros(13)
@@ -190,10 +191,10 @@ class Vessel:
         M = M_RB + M_A
 
         # Calculate the Coriolis force
-        F_coriolis = self.coriolis_forces(M, state)
+        #F_coriolis = self.coriolis_forces(M, state)
 
         # Calculate the total force vector
-        F = F_hyd + F_control + F_coriolis
+        F = F_hyd + F_control #+ F_coriolis
 
         #========================================================================
         # TODO: Calculate the state derivatives and store them to state_dot[0:12]
@@ -302,7 +303,7 @@ class Vessel:
         self.current_state = sol.y[:, -1]
         self.t = sol.t[-1]
 
-        # Store current state in history
+        #Store current state in history
         if not self.ros_flag:
             #import ipdb; ipdb.set_trace()
             self.history[self.time_index, :] = self.current_state
@@ -320,7 +321,7 @@ class Vessel:
         self.reset()
         while self.t < self.Tmax:
             self.step()
-        
+            #yield self.current_state
         # Trim history array to actual size
         self.history = self.history[:self.time_index, :]
 
